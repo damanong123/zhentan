@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迷雾侦探社 - Web解谜游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 登录/注册页面 -->
+    <div id="auth-page" class="page active">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1 class="game-title">🔍 迷雾侦探社</h1>
+                <p class="game-subtitle">解开谜题，找出真凶</p>
+            </div>
+            
+            <div class="auth-forms">
+                <!-- 登录表单 -->
+                <div id="login-form" class="form-container active">
+                    <h2>登录</h2>
+                    <form id="login-form-element">
+                        <div class="form-group">
+                            <label for="login-username">用户名</label>
+                            <input type="text" id="login-username" name="username" required placeholder="请输入用户名">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">密码</label>
+                            <input type="password" id="login-password" name="password" required placeholder="请输入密码">
+                        </div>
+                        <button type="submit" class="btn btn-primary">登录</button>
+                    </form>
+                    <p class="form-switch">还没有账号？ <a href="#" id="show-register">立即注册</a></p>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div id="register-form" class="form-container">
+                    <h2>注册</h2>
+                    <form id="register-form-element">
+                        <div class="form-group">
+                            <label for="register-username">用户名</label>
+                            <input type="text" id="register-username" name="username" required placeholder="请输入用户名">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">密码</label>
+                            <input type="password" id="register-password" name="password" required placeholder="请输入密码">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm-password">确认密码</label>
+                            <input type="password" id="register-confirm-password" name="confirmPassword" required placeholder="请再次输入密码">
+                        </div>
+                        <button type="submit" class="btn btn-primary">注册</button>
+                    </form>
+                    <p class="form-switch">已有账号？ <a href="#" id="show-login">立即登录</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 案件选择页面 -->
+    <div id="case-select-page" class="page">
+        <div class="container">
+            <header class="game-header">
+                <div class="header-left">
+                    <h1>🔍 迷雾侦探社</h1>
+                </div>
+                <div class="header-right">
+                    <span id="user-info">欢迎，<span id="current-username">侦探</span></span>
+                    <button id="logout-btn" class="btn btn-secondary">登出</button>
+                </div>
+            </header>
+            
+            <main class="case-select-main">
+                <h2>📋 选择案件</h2>
+                <div id="cases-list" class="cases-grid">
+                    <!-- 案件卡片将通过JavaScript动态加载 -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 游戏主页面 -->
+    <div id="game-page" class="page">
+        <div class="game-container">
+            <!-- 游戏顶部导航 -->
+            <header class="game-topbar">
+                <div class="topbar-left">
+                    <button id="back-to-cases" class="btn btn-small">← 返回案件列表</button>
+                    <span id="current-case-title">案件标题</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="game-stats">
+                        <span>⏱️ <span id="game-time">00:00</span></span>
+                        <span>💡 提示: <span id="hints-used">0</span></span>
+                        <span>🔍 线索: <span id="clues-count">0</span>/<span id="total-clues">0</span></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 游戏主内容区 -->
+            <div class="game-main">
+                <!-- 场景区域 -->
+                <div class="scene-area">
+                    <div class="scene-nav">
+                        <button id="prev-scene" class="btn btn-small">← 上一区域</button>
+                        <span id="scene-name">场景名称</span>
+                        <button id="next-scene" class="btn btn-small">下一区域 →</button>
+                    </div>
+                    <div id="scene-view" class="scene-view">
+                        <!-- 场景内容，包括线索和NPC -->
+                    </div>
+                </div>
+
+                <!-- 侧边栏 -->
+                <div class="game-sidebar">
+                    <!-- 标签页 -->
+                    <div class="sidebar-tabs">
+                        <button class="tab-btn active" data-tab="clues">📎 收集的线索</button>
+                        <button class="tab-btn" data-tab="npc">💬 NPC对话</button>
+                        <button class="tab-btn" data-tab="notebook">📓 记事本</button>
+                    </div>
+
+                    <!-- 线索面板 -->
+                    <div id="clues-panel" class="tab-panel active">
+                        <div id="collected-clues-list" class="items-list">
+                            <p class="empty-message">还没有收集到线索，在场景中探索吧！</p>
+                        </div>
+                    </div>
+
+                    <!-- NPC对话面板 -->
+                    <div id="npc-panel" class="tab-panel">
+                        <div id="npc-list" class="items-list">
+                            <p class="empty-message">在场景中找到NPC并与他们对话</p>
+                        </div>
+                    </div>
+
+                    <!-- 记事本面板 -->
+                    <div id="notebook-panel" class="tab-panel">
+                        <textarea id="notebook-content" class="notebook-textarea" placeholder="在这里记录你的推理和发现..."></textarea>
+                        <button id="save-notebook" class="btn btn-primary btn-small">保存记事本</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏底部操作栏 -->
+            <footer class="game-bottombar">
+                <button id="hint-btn" class="btn btn-warning">💡 获取提示</button>
+                <button id="accuse-btn" class="btn btn-danger">👤 指认犯人</button>
+                <button id="answer-btn" class="btn btn-secondary">📖 查看答案</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 对话模态框 -->
+    <div id="dialogue-modal" class="modal">
+        <div class="modal-content dialogue-modal">
+            <div class="modal-header">
+                <h3 id="dialogue-npc-name">NPC名称</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="dialogue-avatar" class="npc-avatar-large">👤</div>
+                <div id="dialogue-questions" class="dialogue-questions">
+                    <!-- 对话选项 -->
+                </div>
+                <div id="dialogue-response" class="dialogue-response" style="display: none;">
+                    <h4>侦探：</h4>
+                    <p id="dialogue-question-text"></p>
+                    <h4 id="dialogue-npc-name-response">NPC：</h4>
+                    <p id="dialogue-answer-text"></p>
+                    <p class="hint-text" id="dialogue-hint"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="continue-dialogue" class="btn btn-primary" style="display: none;">继续对话</button>
+                <button id="close-dialogue" class="btn btn-secondary">结束对话</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 线索详情模态框 -->
+    <div id="clue-modal" class="modal">
+        <div class="modal-content clue-modal">
+            <div class="modal-header">
+                <h3 id="clue-modal-title">线索名称</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="clue-detail">
+                    <span class="clue-importance" id="clue-importance">重要性</span>
+                    <p id="clue-description">线索描述</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="collect-clue" class="btn btn-primary">收集线索</button>
+                <button class="modal-close-btn btn btn-secondary">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 指认犯人模态框 -->
+    <div id="accuse-modal" class="modal">
+        <div class="modal-content accuse-modal">
+            <div class="modal-header">
+                <h3>👤 指认犯人</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-instruction">选择你认为是真正犯人的嫌疑人：</p>
+                <div id="suspects-list" class="suspects-list">
+                    <!-- 嫌疑人列表 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-accuse" class="btn btn-danger">确认指认</button>
+                <button class="modal-close-btn btn btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示模态框 -->
+    <div id="hint-modal" class="modal">
+        <div class="modal-content hint-modal">
+            <div class="modal-header">
+                <h3>💡 侦探提示</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="hint-stage" id="hint-stage">提示阶段</div>
+                <p class="hint-text" id="hint-text">提示内容</p>
+                <div class="hint-progress">
+                    提示 <span id="current-hint-num">1</span> / <span id="total-hint-num">4</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn btn btn-secondary">我明白了</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 答案模态框 -->
+    <div id="answer-modal" class="modal">
+        <div class="modal-content answer-modal">
+            <div class="modal-header">
+                <h3>📖 案件真相</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="answer-summary">
+                    <h4>🔍 真凶揭露</h4>
+                    <p id="answer-summary">真凶是...</p>
+                </div>
+                <div class="answer-motive">
+                    <h4>💀 杀人动机</h4>
+                    <p id="answer-motive">动机是...</p>
+                </div>
+                <div class="answer-process">
+                    <h4>📋 作案过程</h4>
+                    <ol id="answer-process-list">
+                        <!-- 步骤列表 -->
+                    </ol>
+                </div>
+                <div class="answer-evidence">
+                    <h4>📎 关键证据</h4>
+                    <ul id="answer-evidence-list">
+                        <!-- 证据列表 -->
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="go-to-result" class="btn btn-primary">查看结算</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 指认结果模态框 -->
+    <div id="accuse-result-modal" class="modal">
+        <div class="modal-content result-modal">
+            <div class="modal-header">
+                <h3 id="accuse-result-title">指认结果</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="accuse-result-content">
+                    <!-- 结果内容 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="continue-investigation" class="btn btn-secondary" style="display: none;">继续调查</button>
+                <button id="go-to-result-from-accuse" class="btn btn-primary" style="display: none;">查看结算</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结算画面模态框 -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content result-modal-large">
+            <div class="modal-header">
+                <h3>🎬 案件结案</h3>
+            </div>
+            <div class="modal-body">
+                <div class="result-summary">
+                    <div class="result-icon" id="result-icon">🏆</div>
+                    <h2 id="result-title">案件解决！</h2>
+                    <p id="result-message">你成功找出了真凶！</p>
+                </div>
+                
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">⏱️ 用时</span>
+                        <span class="stat-value" id="stat-time">00:00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">💡 使用提示</span>
+                        <span class="stat-value" id="stat-hints">0 次</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">🔍 收集线索</span>
+                        <span class="stat-value" id="stat-clues">0/0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">📊 证据链</span>
+                        <span class="stat-value" id="stat-evidence">不完整</span>
+                    </div>
+                </div>
+
+                <div class="result-evaluation">
+                    <h4>侦探评价</h4>
+                    <div id="result-evaluation-text" class="evaluation-text">
+                        你的表现如何？
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="back-to-cases-from-result" class="btn btn-primary">返回案件列表</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 消息提示 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
