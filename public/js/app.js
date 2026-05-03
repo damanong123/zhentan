@@ -481,49 +481,76 @@ function renderScene() {
     elements.nextScene.disabled = gameState.currentSceneIndex === gameState.currentCase.scenes.length - 1;
 }
 
-// 线索图片映射
+// 线索图片映射 - 严格对应文字描述
 const clueImages = {
     // 案件1：午夜图书馆命案
-    'clue-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bloody%20numbers%20written%20on%20wooden%20desk%20mystery%20crime%20scene&image_size=square',
-    'clue-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=broken%20coffee%20cup%20spilled%20on%20floor%20investigation&image_size=square',
-    'clue-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=old%20loan%20document%20paper%20evidence%20detective&image_size=square',
-    'clue-4': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=security%20camera%20monitor%20screen%20surveillance%20footage&image_size=square',
-    'clue-5': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=empty%20hook%20where%20rope%20was%20stored%20storage%20room&image_size=square',
-    'clue-6': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mobile%20phone%20call%20history%20screen%20detective%20clue&image_size=square',
+    // clue-1: 死亡讯息 - 死者右手紧握着一支红色钢笔，左手在桌面上用血写下了'456'三个数字
+    'clue-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=close%20up%20of%20wooden%20desk%20with%20bloody%20numbers%20456%20written%20on%20it%20and%20a%20red%20pen%20lying%20nearby%20crime%20scene%20evidence&image_size=square',
+    // clue-2: 破碎的咖啡杯 - 地上有一个破碎的咖啡杯，里面还残留着一些咖啡
+    'clue-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=broken%20ceramic%20coffee%20cup%20lying%20on%20wooden%20floor%20with%20coffee%20spilled%20around%20it%20detective%20evidence&image_size=square',
+    // clue-3: 抽屉里的借据 - 在死者抽屉里发现了一张借据，借款金额50万元，借款人是李明
+    'clue-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=old%20yellowed%20loan%20document%20paper%20with%20chinese%20characters%20showing%20500000%20yuan%20and%20signature%20evidence%20close%20up&image_size=square',
+    // clue-4: 监控录像 - 大厅的监控显示，案发当晚有三人进出图书馆
+    'clue-4': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=security%20camera%20monitor%20screen%20showing%20black%20and%20white%20surveillance%20footage%20of%20people%20entering%20building%20detective&image_size=square',
+    // clue-5: 丢失的绳子 - 储物室里原本有一卷麻绳，现在不见了
+    'clue-5': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=empty%20metal%20hook%20on%20wall%20in%20dark%20storage%20room%20where%20thick%20hemp%20rope%20used%20to%20hang%20mystery%20clue&image_size=square',
+    // clue-6: 电话通话记录 - 死者的手机显示，案发当晚他与王芳有三次通话记录
+    'clue-6': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smartphone%20screen%20close%20up%20showing%20call%20history%20log%20with%20chinese%20names%20and%20time%20stamps%20detective%20evidence&image_size=square',
     
     // 案件2：豪华游轮失踪案
-    'clue-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=torn%20photograph%20pieces%20evidence%20mystery&image_size=square',
-    'clue-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=white%20handkerchief%20with%20blood%20stains%20forensic&image_size=square',
-    'clue-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=golden%20safe%20key%20luxury%20item%20mystery&image_size=square',
-    'clue-4': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=blue%20fabric%20fibers%20on%20metal%20railing%20clue&image_size=square',
-    'clue-5': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=old%20ship%20log%20book%20navigation%20records%20captain&image_size=square',
-    'clue-6': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bar%20receipt%20paper%20whiskey%20drinks%20evidence&image_size=square',
+    // clue-1: 撕碎的照片 - 垃圾桶里有几张撕碎的照片，拼起来后是一个年轻女子的照片，背面写着'林晓梅'
+    'clue-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=several%20torn%20pieces%20of%20photograph%20showing%20young%20chinese%20woman%20with%20chinese%20name%20written%20on%20back%20evidence&image_size=square',
+    // clue-2: 沾血的手帕 - 沙发底下发现一块手帕，上面有少量血迹
+    'clue-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=white%20cotton%20handkerchief%20found%20under%20sofa%20with%20small%20red%20blood%20stains%20on%20it%20forensic%20evidence%20close%20up&image_size=square',
+    // clue-3: 保险柜钥匙 - 在地毯边缘发现一把保险柜钥匙
+    'clue-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=shiny%20metal%20safe%20key%20lying%20on%20edge%20of%20luxurious%20red%20carpet%20close%20up%20detective%20clue&image_size=square',
+    // clue-4: 栏杆处的纤维 - 甲板栏杆上发现一些蓝色纤维
+    'clue-4': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=close%20up%20of%20metal%20ship%20railing%20on%20deck%20with%20small%20blue%20fabric%20fibers%20stuck%20on%20it%20forensic%20evidence&image_size=square',
+    // clue-5: 航海日志 - 船上的航海日志显示，昨晚凌晨2点到3点之间，船只经过了一片海域
+    'clue-5': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=old%20leather%20bound%20ship%20log%20book%20open%20to%20page%20with%20handwritten%20entries%20about%20storm%20at%202%20to%203%20am%20captain%20navigation&image_size=square',
+    // clue-6: 酒吧账单 - 酒吧的账单显示，昨晚11点左右，有一个叫'陈志强'的人消费了三杯威士忌
+    'clue-6': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bar%20receipt%20paper%20with%20chinese%20characters%20showing%203%20whiskeys%20ordered%20at%2011%20pm%20with%20name%20evidence%20close%20up&image_size=square',
     
     // 案件3：古宅幽灵杀人事件
-    'clue-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=locked%20wooden%20door%20from%20inside%20locked%20room%20mystery&image_size=square',
-    'clue-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dead%20body%20lying%20on%20ancient%20desk%20murder%20scene&image_size=square',
-    'clue-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=lit%20candle%20dripping%20wax%20old%20mansion%20study&image_size=square',
-    'clue-4': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20chinese%20painting%20scroll%20valuable%20artifact&image_size=square',
-    'clue-5': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=family%20portrait%20paintings%20hanging%20on%20wall%20old%20mansion&image_size=square',
-    'clue-6': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=thick%20hemp%20rope%20by%20ancient%20stone%20well&image_size=square'
+    // clue-1: 密室状态 - 书房的门从内部用插销锁上，窗户也从内部扣死
+    'clue-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=old%20wooden%20door%20locked%20from%20inside%20with%20metal%20latch%20and%20window%20also%20latched%20shut%20locked%20room%20mystery%20detective&image_size=square',
+    // clue-2: 死者姿势 - 死者趴在书桌上，右手握着一支钢笔，左手似乎指着墙上的一幅画
+    'clue-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elderly%20chinese%20man%20lying%20face%20down%20on%20ancient%20wooden%20desk%20right%20hand%20holding%20pen%20left%20hand%20pointing%20at%20wall%20painting%20murder%20scene&image_size=square',
+    // clue-3: 地上的蜡烛 - 书桌旁的地上有一根熄灭的蜡烛，蜡油还很新
+    'clue-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=extinguished%20white%20candle%20lying%20on%20wooden%20floor%20next%20to%20desk%20with%20fresh%20melted%20wax%20drips%20around%20it%20mystery%20clue&image_size=square',
+    // clue-4: 墙上的古画 - 宋代古画《雨夜访客图》
+    'clue-4': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20chinese%20scroll%20painting%20hanging%20on%20wall%20depicting%20rainy%20night%20with%20visitor%20song%20dynasty%20style%20valuable%20artifact&image_size=square',
+    // clue-5: 家族画像 - 大厅墙上挂着赵氏家族历代画像
+    'clue-5': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=several%20old%20oil%20portrait%20paintings%20of%20chinese%20family%20generations%20hanging%20in%20row%20on%20wall%20of%20grand%20hall%20ancestors&image_size=square',
+    // clue-6: 古井旁的绳子 - 古井旁发现一段粗麻绳，上面有新鲜的摩擦痕迹
+    'clue-6': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=thick%20brown%20hemp%20rope%20coiled%20next%20to%20ancient%20stone%20well%20in%20garden%20with%20fresh%20friction%20marks%20on%20it%20detective%20evidence&image_size=square'
 };
 
-// NPC头像图片映射
+// NPC头像图片映射 - 严格对应角色描述
 const npcImages = {
-    // 案件1
-    'npc-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=middle%20aged%20chinese%20man%20office%20worker%20suspicious%20expression%20portrait&image_size=square',
-    'npc-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=young%20chinese%20woman%20librarian%20nervous%20look%20portrait&image_size=square',
-    'npc-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=middle%20aged%20security%20guard%20uniform%20stern%20expression%20portrait&image_size=square',
+    // 案件1：午夜图书馆命案
+    // npc-1: 李明 - 图书馆采购员，中年男子
+    'npc-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=headshot%20portrait%20of%20middle%20aged%20chinese%20man%20around%2040%20years%20old%20library%20purchaser%20wearing%20casual%20office%20clothes%20slightly%20nervous%20expression%20professional%20lighting&image_size=square',
+    // npc-2: 王芳 - 图书馆资料员，年轻女性
+    'npc-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=headshot%20portrait%20of%20young%20chinese%20woman%20around%2025%20years%20old%20library%20assistant%20wearing%20glasses%20and%20modest%20clothes%20nervous%20worried%20expression%20soft%20lighting&image_size=square',
+    // npc-3: 张伟 - 图书馆保安，中年男子
+    'npc-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=headshot%20portrait%20of%20middle%20aged%20chinese%20man%20around%2035%20years%20old%20security%20guard%20wearing%20dark%20blue%20uniform%20stern%20suspicious%20expression%20tough%20appearance&image_size=square',
     
-    // 案件2
-    'npc-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20chinese%20woman%20secretary%20business%20suit%20worried%20portrait&image_size=square',
-    'npc-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wealthy%20chinese%20businessman%20expensive%20suit%20angry%20expression%20portrait&image_size=square',
-    'npc-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20chinese%20woman%20wealthy%20wife%20dress%20cold%20expression%20portrait&image_size=square',
+    // 案件2：豪华游轮失踪案
+    // npc-1: 林晓梅 - 王大海的秘书，专业女性
+    'npc-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=headshot%20portrait%20of%20professional%20chinese%20woman%20around%2028%20years%20old%20personal%20secretary%20wearing%20business%20suit%20worried%20anxious%20expression%20elegant%20but%20tense&image_size=square',
+    // npc-2: 陈志强 - 王大海的合伙人，富商
+    'npc-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=headshot%20portrait%20of%20wealthy%20chinese%20businessman%20around%2045%20years%20old%20wearing%20expensive%20tailored%20suit%20angry%20impatient%20expression%20arrogant%20rich%20appearance&image_size=square',
+    // npc-3: 李婷 - 王大海的妻子，优雅女性
+    'npc-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=headshot%20portrait%20of%20elegant%20chinese%20woman%20around%2040%20years%20old%20wealthy%20wife%20wearing%20luxury%20dress%20and%20jewelry%20cold%20calculating%20expression%20composed%20but%20dangerous&image_size=square',
     
-    // 案件3
-    'npc-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elderly%20chinese%20man%20family%20eldest%20son%20traditional%20clothing%20nervous%20portrait&image_size=square',
-    'npc-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=middle%20aged%20chinese%20man%20second%20son%20rebel%20look%20angry%20portrait&image_size=square',
-    'npc-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=young%20chinese%20woman%20third%20daughter%20mysterious%20smile%20elegant%20portrait&image_size=square'
+    // 案件3：古宅幽灵杀人事件
+    // npc-1: 赵明 - 赵家长子，老年男子
+    'npc-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=headshot%20portrait%20of%20elderly%20chinese%20man%20around%2060%20years%20old%20eldest%20son%20of%20wealthy%20family%20wearing%20traditional%20chinese%20clothing%20nervous%20sweating%20expression%20guilty%20look&image_size=square',
+    // npc-2: 赵亮 - 赵家次子，中年男子
+    'npc-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=headshot%20portrait%20of%20middle%20aged%20chinese%20man%20around%2035%20years%20old%20second%20son%20rebel%20wearing%20modern%20casual%20clothes%20angry%20bitter%20expression%20resentful%20look&image_size=square',
+    // npc-3: 赵雪 - 赵家三女，年轻女性
+    'npc-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=headshot%20portrait%20of%20young%20chinese%20woman%20around%2025%20years%20old%20third%20daughter%20wearing%20elegant%20dress%20mysterious%20subtle%20smile%20innocent%20but%20calculating%20expression%20soft%20but%20dangerous&image_size=square'
 };
 
 // 创建场景物品
