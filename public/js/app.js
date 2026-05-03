@@ -449,10 +449,8 @@ function renderScene() {
         clue => clue.scene === scene.id
     );
     
-    // 获取当前场景的NPC
-    const sceneNPCs = gameState.currentCase.npcs.filter(
-        npc => npc.scene === scene.id
-    );
+    // 获取所有NPC（不再按场景过滤，所有NPC都显示在地图上）
+    const allNPCs = gameState.currentCase.npcs;
     
     // 渲染线索
     sceneClues.forEach(clue => {
@@ -466,8 +464,8 @@ function renderScene() {
         elements.sceneView.appendChild(clueEl);
     });
     
-    // 渲染NPC
-    sceneNPCs.forEach(npc => {
+    // 渲染所有NPC
+    allNPCs.forEach(npc => {
         const hasTalked = gameState.talkedNPCs.some(t => t.npc_id === npc.id);
         const npcEl = createSceneItem(
             'npc',
@@ -483,6 +481,51 @@ function renderScene() {
     elements.nextScene.disabled = gameState.currentSceneIndex === gameState.currentCase.scenes.length - 1;
 }
 
+// 线索图片映射
+const clueImages = {
+    // 案件1：午夜图书馆命案
+    'clue-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bloody%20numbers%20written%20on%20wooden%20desk%20mystery%20crime%20scene&image_size=square',
+    'clue-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=broken%20coffee%20cup%20spilled%20on%20floor%20investigation&image_size=square',
+    'clue-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=old%20loan%20document%20paper%20evidence%20detective&image_size=square',
+    'clue-4': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=security%20camera%20monitor%20screen%20surveillance%20footage&image_size=square',
+    'clue-5': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=empty%20hook%20where%20rope%20was%20stored%20storage%20room&image_size=square',
+    'clue-6': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mobile%20phone%20call%20history%20screen%20detective%20clue&image_size=square',
+    
+    // 案件2：豪华游轮失踪案
+    'clue-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=torn%20photograph%20pieces%20evidence%20mystery&image_size=square',
+    'clue-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=white%20handkerchief%20with%20blood%20stains%20forensic&image_size=square',
+    'clue-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=golden%20safe%20key%20luxury%20item%20mystery&image_size=square',
+    'clue-4': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=blue%20fabric%20fibers%20on%20metal%20railing%20clue&image_size=square',
+    'clue-5': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=old%20ship%20log%20book%20navigation%20records%20captain&image_size=square',
+    'clue-6': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bar%20receipt%20paper%20whiskey%20drinks%20evidence&image_size=square',
+    
+    // 案件3：古宅幽灵杀人事件
+    'clue-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=locked%20wooden%20door%20from%20inside%20locked%20room%20mystery&image_size=square',
+    'clue-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dead%20body%20lying%20on%20ancient%20desk%20murder%20scene&image_size=square',
+    'clue-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=lit%20candle%20dripping%20wax%20old%20mansion%20study&image_size=square',
+    'clue-4': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20chinese%20painting%20scroll%20valuable%20artifact&image_size=square',
+    'clue-5': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=family%20portrait%20paintings%20hanging%20on%20wall%20old%20mansion&image_size=square',
+    'clue-6': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=thick%20hemp%20rope%20by%20ancient%20stone%20well&image_size=square'
+};
+
+// NPC头像图片映射
+const npcImages = {
+    // 案件1
+    'npc-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=middle%20aged%20chinese%20man%20office%20worker%20suspicious%20expression%20portrait&image_size=square',
+    'npc-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=young%20chinese%20woman%20librarian%20nervous%20look%20portrait&image_size=square',
+    'npc-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=middle%20aged%20security%20guard%20uniform%20stern%20expression%20portrait&image_size=square',
+    
+    // 案件2
+    'npc-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20chinese%20woman%20secretary%20business%20suit%20worried%20portrait&image_size=square',
+    'npc-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wealthy%20chinese%20businessman%20expensive%20suit%20angry%20expression%20portrait&image_size=square',
+    'npc-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20chinese%20woman%20wealthy%20wife%20dress%20cold%20expression%20portrait&image_size=square',
+    
+    // 案件3
+    'npc-1': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elderly%20chinese%20man%20family%20eldest%20son%20traditional%20clothing%20nervous%20portrait&image_size=square',
+    'npc-2': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=middle%20aged%20chinese%20man%20second%20son%20rebel%20look%20angry%20portrait&image_size=square',
+    'npc-3': 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=young%20chinese%20woman%20third%20daughter%20mysterious%20smile%20elegant%20portrait&image_size=square'
+};
+
 // 创建场景物品
 function createSceneItem(type, data, isInteracted, onClick) {
     const item = document.createElement('div');
@@ -493,22 +536,57 @@ function createSceneItem(type, data, isInteracted, onClick) {
         item.style.left = `${data.position.x}%`;
         item.style.top = `${data.position.y}%`;
     } else {
-        // NPC或没有位置信息的线索，随机分布
-        const randomX = 20 + Math.random() * 60;
-        const randomY = 20 + Math.random() * 50;
-        item.style.left = `${randomX}%`;
-        item.style.top = `${randomY}%`;
+        // NPC或没有位置信息的线索，给固定位置避免重叠
+        let baseX, baseY;
+        if (type === 'npc') {
+            // 根据NPC ID分配固定位置
+            const npcIndex = parseInt(data.id.replace('npc-', '')) || 0;
+            baseX = 10 + (npcIndex * 25) + (gameState.currentSceneIndex * 5);
+            baseY = 15 + (npcIndex * 20);
+        } else {
+            // 线索随机但固定位置
+            const clueIndex = parseInt(data.id.replace('clue-', '')) || 0;
+            baseX = 15 + (clueIndex * 12);
+            baseY = 25 + (clueIndex * 10);
+        }
+        item.style.left = `${Math.min(baseX, 75)}%`;
+        item.style.top = `${Math.min(baseY, 60)}%`;
     }
     
-    const icon = document.createElement('div');
-    icon.className = 'item-icon';
-    icon.textContent = type === 'clue' ? '🔍' : data.avatar;
+    // 创建图片容器
+    const iconContainer = document.createElement('div');
+    iconContainer.className = 'item-icon';
+    
+    if (type === 'clue') {
+        // 线索使用图片
+        const img = document.createElement('img');
+        img.src = clueImages[data.id] || `https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mystery%20clue%20evidence%20detective%20investigation&image_size=square`;
+        img.alt = data.name;
+        img.style.width = '60px';
+        img.style.height = '60px';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = '8px';
+        img.style.boxShadow = '0 2px 10px rgba(0,0,0,0.5)';
+        iconContainer.appendChild(img);
+    } else {
+        // NPC使用图片
+        const img = document.createElement('img');
+        img.src = npcImages[data.id] || `https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=portrait%20person%20detective%20game%20character&image_size=square`;
+        img.alt = data.name;
+        img.style.width = '70px';
+        img.style.height = '70px';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = '50%';
+        img.style.border = '3px solid rgba(233, 69, 96, 0.7)';
+        img.style.boxShadow = '0 2px 15px rgba(233, 69, 96, 0.4)';
+        iconContainer.appendChild(img);
+    }
     
     const label = document.createElement('div');
     label.className = 'item-label';
     label.textContent = data.name;
     
-    item.appendChild(icon);
+    item.appendChild(iconContainer);
     item.appendChild(label);
     
     item.addEventListener('click', onClick);
